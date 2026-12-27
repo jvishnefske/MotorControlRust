@@ -42,12 +42,13 @@
 |-------------|-------------|------|
 | FR-001 | src/main.rs:12 | Hardware integration |
 | FR-002 | src/main.rs:15-16 | Hardware integration |
-| FR-010 | src/main.rs:20,25 | Hardware integration |
-| FR-011 | src/main.rs:21,27 | Hardware integration |
-| FR-012 | src/main.rs:22,28 | Hardware integration |
+| FR-010 | src/blink.rs (Phase::levels), src/main.rs | blink::tests (host), hardware integration |
+| FR-011 | src/blink.rs (Phase::levels), src/main.rs | blink::tests (host), hardware integration |
+| FR-012 | src/blink.rs (PHASE_MS, Phase::next), src/main.rs | blink::tests (host), hardware integration |
 | FR-020 | src/main.rs:11 | Compilation |
 | FR-021 | src/main.rs:22,28 | Compilation |
-| FR-030 | src/main.rs:4,13,19,24 | RTT output |
+| FR-030 | src/main.rs | RTT output |
+| FR-031 | src/blink.rs (Phase::label), src/main.rs | blink::tests (host), RTT output |
 | FR-040 | .cargo/config.toml:6 | Build success |
 | FR-041 | .cargo/config.toml:3 | Flash success |
 | FR-042 | build.rs:1-5 | Build success |

@@ -13,16 +13,16 @@ build-host:
 
 # Run tests (on host, not embedded target)
 test:
-	cargo test --target x86_64-unknown-linux-gnu 2>/dev/null || echo "No tests available for no_std crate"
+	cargo test --target x86_64-unknown-linux-gnu
 
-# Generate code coverage via tarpaulin (host target only)
+# Line coverage of the host tests as lcov.info (cargo-llvm-cov), read by SonarCloud
 coverage:
-	cargo tarpaulin --target x86_64-unknown-linux-gnu --out Xml --out Html --output-dir coverage 2>/dev/null || echo "Coverage: no_std crate has limited testability on host"
+	cargo llvm-cov --target x86_64-unknown-linux-gnu --lcov --output-path lcov.info
 
 # Clean build artifacts
 clean:
 	cargo clean
-	rm -rf coverage/
+	rm -f lcov.info
 
 # Generate documentation
 doc:
